@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "google-trends-api-scraper": {
+      "url": "https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
