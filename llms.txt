@@ -60,10 +60,10 @@ Source: https://github.com/AnshumanAtrey/google-trends-api-scraper
 
 PAY_PER_EVENT model (PROPOSED, owner to confirm):
 
-- Keyword: $0.02 per keyword row, with interest over time and interest by region. In a comparison each keyword counts once.
-- Related queries: $0.08 per keyword whose related queries came back, so $0.10 for a keyword with all three parts.
-- Trending search: $0.0009 per Trending Now row ($0.90 per 1,000), news articles included.
-- Suggestions lookup: $0.002 per keyword looked up.
+- Keyword: $0.02 per keyword row ($0.018 on Scale, $0.016 on Business and above), with interest over time and interest by region. In a comparison each keyword counts once.
+- Related queries: $0.08 per keyword whose related queries came back ($0.072 on Scale, $0.064 on Business and above), so $0.10 for a keyword with all three parts.
+- Trending search: $0.0009 per Trending Now row ($0.90 per 1,000; $0.00081 on Scale, $0.00072 on Business and above), news articles included.
+- Suggestions lookup: $0.002 per keyword looked up ($0.0018 on Scale, $0.0016 on Business and above).
 - No start fee, no monthly fee. Platform usage is included. Every price is 10% less on Apify's Scale plan and 20% less on Business and above.
 
 Typical costs:

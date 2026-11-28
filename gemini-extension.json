@@ -1,0 +1,21 @@
+{
+  "name": "google-trends-api-scraper",
+  "version": "1.0.0",
+  "description": "Scrape Google Trends with no API key: interest over time, related queries, regions, 5-keyword compare and every Trending Now search. Pytrends alternative.",
+  "mcpServers": {
+    "google-trends-api-scraper": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}

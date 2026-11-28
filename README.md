@@ -3,6 +3,7 @@
 [![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-246DFF?style=for-the-badge)](https://apify.com/anshumanatrey/google-trends-api-scraper) [![Add to Claude](https://img.shields.io/badge/Add%20to-Claude-D97757?style=for-the-badge)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Google%20Trends&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fgoogle-trends-api-scraper) [![API examples](https://img.shields.io/badge/API-examples-24292F?style=for-the-badge)](examples)
 
 This repo is the public home of the [Google Trends Scraper API - Interest Over Time, Related Queries](https://apify.com/anshumanatrey/google-trends-api-scraper) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
+In Gemini CLI: `gemini extensions install https://github.com/AnshumanAtrey/google-trends-api-scraper` (asks for your Apify API token).
 
 Google Trends scraper and unofficial Google Trends API with no Google account and no API key. Type keywords and get Google's search interest over time, a side-by-side comparison of up to 5 keywords, interest by country, state or city, the top and rising related queries, every Trending Now search with its news articles, and the topics Google matches a word to.
 
@@ -64,6 +65,13 @@ Related topics are not included. The endpoints this actor uses sent an empty rel
 ## How much does it cost to scrape Google Trends?
 
 Pay per event: **$0.02 per keyword** for interest over time and interest by region, **$0.08 more per keyword for related queries** (so **$0.10** for a keyword with all three parts), **$0.0009 per Trending Now search** ($0.90 per 1,000) and **$0.002 per keyword looked up for suggestions**. No start fee, no monthly fee, platform usage included. On paid Apify plans every price is 10% less on Scale and 20% less on Business and above.
+
+| Event | Free and Starter plans | Scale plan | Business plan and above |
+|---|---|---|---|
+| Keyword | $0.02 | $0.018 | $0.016 |
+| Related queries | $0.08 | $0.072 | $0.064 |
+| Trending search | $0.0009 | $0.00081 | $0.00072 |
+| Suggestions lookup | $0.002 | $0.0018 | $0.0016 |
 
 | Run | Charged | Price |
 |---|---|---|
