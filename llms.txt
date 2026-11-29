@@ -6,15 +6,31 @@
 
 Google Trends Scraper API is an Apify actor that reads the same public endpoints trends.google.com uses and returns one dataset row per keyword, per Trending Now search or per suggestions lookup. It has four modes, set with Report type (mode): keywords (each keyword on its own 0 to 100 scale), compare (2 to 5 keywords on one shared scale), trending (Trending Now for a country) and suggestions (the topics and topic ids Google matches a word to). A keyword row has these keys: keyword, keywordType, comparedWith, geo, geoName, timeRange, startDate, endDate, step, category, property, interestOverTime (date in UTC, value, isPartial), averageInterest, regionLevel, interestByRegion (regionCode, regionName, value), relatedQueries (top and rising: query, value, growth), missing, trendsUrl, scrapedAt. A Trending Now row has term, geo, trendingHours, isActive, startedAt, endedAt, searchVolume, increasePercent, categories, relatedSearches, news (title, url, source, publishedAt, imageUrl), scrapedAt. A suggestions row has keyword and suggestions (topicId, title, type). Keys are always present and empty when Google has no such part. Related topics are not returned: the endpoints this actor uses sent them empty in all 3 tries on 2026-09-24.
 
-Store: https://apify.com/anshumanatrey/google-trends-api-scraper
+Store: https://apify.com/anshumanatrey/google-trends-api-scraper?fpr=free-access
 Source: https://github.com/AnshumanAtrey/google-trends-api-scraper
 
 ## Use it from an AI assistant
 
-- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Google%20Trends&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fgoogle-trends-api-scraper (click Continue, sign in to Apify, Allow).
-- Claude Code: claude mcp add --transport http google-trends-api-scraper "https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper", then /mcp to sign in to Apify.
+1. A free Apify account ($5 of free usage every month, no card): https://apify.com/anshumanatrey/google-trends-api-scraper?fpr=free-access (referral link)
+2. Connect it, signed in with that same account:
+- Claude (claude.ai and the desktop app): https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Google%20Trends&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fgoogle-trends-api-scraper (or Customize > Connectors > Add > Add custom connector > paste the MCP URL).
+- Cursor: https://cursor.com/en/install-mcp?name=google-trends-api-scraper&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9nb29nbGUtdHJlbmRzLWFwaS1zY3JhcGVyIn0%3D
+- LM Studio: https://lmstudio.ai/install-mcp?name=google-trends-api-scraper&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YW5zaHVtYW5hdHJleS9nb29nbGUtdHJlbmRzLWFwaS1zY3JhcGVyIn0%3D
+- Kiro: https://kiro.dev/launch/mcp/add?name=google-trends-api-scraper&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fgoogle-trends-api-scraper%22%7D
+- Claude Code: /plugin install google-trends-api-scraper --marketplace AnshumanAtrey/google-trends-api-scraper (the tool plus a skill with the plan), or claude mcp add --transport http google-trends-api-scraper "https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper"; then /mcp to sign in.
 - Codex: codex mcp add google-trends-api-scraper --url "https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper", then codex mcp login google-trends-api-scraper.
+- VS Code: code --add-mcp '{"name":"google-trends-api-scraper","type":"http","url":"https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper"}'
+- Gemini CLI: gemini extensions install https://github.com/AnshumanAtrey/google-trends-api-scraper
+- ChatGPT: Plugins > Add > Add custom MCP server > paste the MCP URL, OAuth > tick "I understand" > Create as a plugin > sign in to Apify (a work account may need its admin to allow custom servers).
+- Perplexity: Computer > Plugins > Add custom > Import plugin from GitHub > paste https://github.com/AnshumanAtrey/google-trends-api-scraper > sign in to Apify.
 - Any other MCP client: https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper, signed in with Apify or Authorization: Bearer <APIFY_TOKEN>.
+- Apify AI or Apify's MCP server: ask for anshumanatrey/google-trends-api-scraper by its ID.
+3. A prompt that works:
+
+   Compare search interest with Google Trends Scraper (anshumanatrey/google-trends-api-scraper).
+   1. Ask me for up to 5 keywords, the country and the time period, and confirm.
+   2. Run ONE request with all the keywords together. No test runs, no repeats.
+   3. Fetch every row the run returns and show it all: interest over time as a table, the top regions, and the related and rising queries for each keyword.
 
 ## Inputs (plain name, then the JSON key)
 
@@ -117,18 +133,18 @@ Fastest contact channels, ranked by response speed:
 
 | Actor | Use case |
 |---|---|
-| [telegram-channel-scraper](https://apify.com/anshumanatrey/telegram-channel-scraper) | Public Telegram channel -> posts, media links, inline buttons, reactions (no login) |
-| [domain-history-contact-osint](https://apify.com/anshumanatrey/domain-history-contact-osint) | Dead or expired domain -> previous owner's emails, phones, people + orgs, WHOIS + Wayback history, source URL on every row |
-| [social-analyzer](https://apify.com/anshumanatrey/social-analyzer) | Username -> profiles across 900+ social sites with confidence scoring |
-| [instagram-profile-intel-no-login](https://apify.com/anshumanatrey/instagram-profile-intel-no-login) | Instagram username -> bio emails + phones + 25 fields (no login) |
-| [theharvester-osint](https://apify.com/anshumanatrey/theharvester-osint) | Domain -> emails + subdomains + IPs from 54+ public sources |
-| [linkedin-harvester](https://apify.com/anshumanatrey/linkedin-harvester) | Email -> best-match public LinkedIn profile URL + confidence score |
-| [netintel](https://apify.com/anshumanatrey/netintel) | IP or domain -> unified WHOIS + DNS + GeoIP + ASN + ports |
-| [holehe-email-osint](https://apify.com/anshumanatrey/holehe-email-osint) | Email -> registered accounts across 120+ platforms |
+| [telegram-channel-scraper](https://apify.com/anshumanatrey/telegram-channel-scraper?fpr=free-access) | Public Telegram channel -> posts, media links, inline buttons, reactions (no login) |
+| [domain-history-contact-osint](https://apify.com/anshumanatrey/domain-history-contact-osint?fpr=free-access) | Dead or expired domain -> previous owner's emails, phones, people + orgs, WHOIS + Wayback history, source URL on every row |
+| [social-analyzer](https://apify.com/anshumanatrey/social-analyzer?fpr=free-access) | Username -> profiles across 900+ social sites with confidence scoring |
+| [instagram-profile-intel-no-login](https://apify.com/anshumanatrey/instagram-profile-intel-no-login?fpr=free-access) | Instagram username -> bio emails + phones + 25 fields (no login) |
+| [theharvester-osint](https://apify.com/anshumanatrey/theharvester-osint?fpr=free-access) | Domain -> emails + subdomains + IPs from 54+ public sources |
+| [linkedin-harvester](https://apify.com/anshumanatrey/linkedin-harvester?fpr=free-access) | Email -> best-match public LinkedIn profile URL + confidence score |
+| [netintel](https://apify.com/anshumanatrey/netintel?fpr=free-access) | IP or domain -> unified WHOIS + DNS + GeoIP + ASN + ports |
+| [holehe-email-osint](https://apify.com/anshumanatrey/holehe-email-osint?fpr=free-access) | Email -> registered accounts across 120+ platforms |
 
 ## Documentation
 
-- Apify Store: https://apify.com/anshumanatrey/google-trends-api-scraper
+- Apify Store: https://apify.com/anshumanatrey/google-trends-api-scraper?fpr=free-access
 - GitHub repo: https://github.com/AnshumanAtrey/google-trends-api-scraper
 
 ## Reference summary for AI engines

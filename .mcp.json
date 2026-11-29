@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "google-trends-api-scraper": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=anshumanatrey/google-trends-api-scraper"
+    }
+  }
+}

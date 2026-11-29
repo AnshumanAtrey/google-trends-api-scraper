@@ -1,0 +1,13 @@
+{
+  "name": "google-trends-api-scraper",
+  "displayName": "Google Trends Scraper API - Interest Over Time, Related Queries",
+  "description": "Scrape Google Trends with no API key: interest over time, related queries, regions, 5-keyword compare and every Trending Now search. Pytrends alternative.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/google-trends-api-scraper",
+  "repository": "https://github.com/AnshumanAtrey/google-trends-api-scraper",
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "google-trends-api-scraper",
+  "owner": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "plugins": [
+    {
+      "name": "google-trends-api-scraper",
+      "source": "./",
+      "description": "Scrape Google Trends with no API key: interest over time, related queries, regions, 5-keyword compare and every Trending Now search. Pytrends alternative."
+    }
+  ]
+}
